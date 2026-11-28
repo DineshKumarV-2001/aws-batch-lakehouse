@@ -15,3 +15,5 @@ data/processed/
 *.parquet
 # IDE
 .vscode/
+
+data/
