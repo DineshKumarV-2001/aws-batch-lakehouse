@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.pyc
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+# Logs
+*.log
+logs/
+# Generated datasets
+data/raw/
+data/processed/
+*.csv
+*.parquet
+# IDE
+.vscode/
