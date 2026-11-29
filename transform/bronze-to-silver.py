@@ -22,7 +22,7 @@ job.init(args["JOB_NAME"], args)
 # 2. S3 Configuration
 BUCKET = args["bucket_key"]
 
-BRONZE = f"s3://{BUCKET}/Bronze"
+BRONZE = f"s3://{BUCKET}/Bronze"    
 SILVER = f"s3://{BUCKET}/Silver"
 
 
@@ -106,7 +106,5 @@ carts_silver.write.mode("overwrite").parquet(
     f"{SILVER}/carts/"
 )
 
-
-print("Silver transformation completed successfully!")
-
+# Commit Glue JOB
 job.commit()
