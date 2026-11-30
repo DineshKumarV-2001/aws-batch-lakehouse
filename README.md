@@ -72,7 +72,7 @@ Python, boto3, requests, Amazon S3, IAM, AWS Glue (PySpark), Glue Data Catalog a
 ├── docs/
 │   └── screenshots/              # proof of each stage
 ├── .env.example                  # BUCKET_NAME=
-├──requirements.txt
+├── requirements.txt
 └── README.md
 ```
 
@@ -122,7 +122,10 @@ FROM product_performance;
 | Glue job runs | ![Glue](docs/screenshots/04-glue-job-runs.png) |
 | Silver Data in S3 | ![Silver and Gold](docs/screenshots/05-s3-silver.png) |
 | Gold Data in S3 | ![Silver and Gold](docs/screenshots/06-s3-gold.png) |
-| Athena query results | ![Athena](docs/screenshots/07-customers_analysis.png) |
+| Athena Customer Analysis query | ![Athena](docs/screenshots/07_cutomers_query.png) |
+| Athena Customer Analysis query Results | ![Athena](docs/screenshots/08-customers_analysis.png) |
+| Athena Product Analysis query | ![Athena](docs/screenshots/09_product_query.png) |
+| Athena Customer Analysis query Results | ![Athena](10_product_analysis.png) |
 
 ## Limitations and what I would do at production scale
 
