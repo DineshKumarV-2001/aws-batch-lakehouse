@@ -49,10 +49,7 @@ Python, boto3, requests, Amazon S3, IAM, AWS Glue (PySpark), Glue Data Catalog a
 ## Design decisions
 
 - **Pagination even though the data is small.** Memory use depends on the batch size, not the dataset size. Each batch is written as its own file, which Spark can also read in parallel.
-- **Found and fixed a bug.** My first extractor checked the stop condition before updating the fetched count, so it uploaded an empty extra batch for every endpoint. I fixed the loop order, and the logs now match the totals the API reports.
-- **Idempotent reruns.** The extractor writes to fixed keys and the Glue jobs use overwrite mode, so rerunning never creates duplicates.
 - **Sensitive data stays out of Silver.** The users data contains passwords, SSNs and card numbers. Silver selects only the columns the business needs, so those fields never leave Bronze.
-- **No double-counted revenue.** Cart totals repeat on every item row after the explode, so summing them would count revenue several times. Gold sums item-level values instead.
 - **Develop locally, run on Glue.** I wrote and tested the PySpark logic in a Jupyter notebook on 100-record samples to keep AWS cost low, then ran the same script on Glue for the full data.
 - **Parquet for Silver and Gold.** Columnar storage keeps Athena scans small, and Athena charges by data scanned.
 
@@ -125,7 +122,7 @@ FROM product_performance;
 | Athena Customer Analysis query | ![Athena](docs/screenshots/07_cutomers_query.png) |
 | Athena Customer Analysis query Results | ![Athena](docs/screenshots/08-customers_analysis.png) |
 | Athena Product Analysis query | ![Athena](docs/screenshots/09_product_query.png) |
-| Athena Customer Analysis query Results | ![Athena](10_product_analysis.png) |
+| Athena Customer Analysis query Results | ![Athena](docs/screenshots/10_product_analysis.png) |
 
 ## Limitations and what I would do at production scale
 
