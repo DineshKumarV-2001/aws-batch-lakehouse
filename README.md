@@ -4,9 +4,9 @@ A batch pipeline that pulls data from a REST API, lands it in S3, cleans and mod
 
 The source data is small (DummyJSON demo API), but every stage is built the way I would build it for real volume: paginated extraction, partition-friendly file layout, Parquet output, and a cloud job for the heavy run.
 
-Business requirement : Retail data is spread across API endpoints. The business needs reliable ingestion, clean datasets, centralised storage and SQL-based analytics.
-Solution : Python ingestion, S3 Bronze storage, Glue/PySpark transformations, Parquet Silver and Gold datasets, and Athena analytics.
-Impact : A reusable analytical foundation, better data organisation, consistent transformation layers, and accessible SQL analytics. Actual performance improvements have not been benchmarked.
+**Business requirement:** Retail data is spread across API endpoints. The business needs reliable ingestion, clean datasets, centralised storage and SQL-based analytics.
+**Solution:** Python ingestion, S3 Bronze storage, Glue/PySpark transformations, Parquet Silver and Gold datasets, and Athena analytics.
+**Impact:** A reusable analytical foundation, better data organisation, consistent transformation layers, and accessible SQL analytics. Actual performance improvements have not been benchmarked.
 
 ## Architecture
 
